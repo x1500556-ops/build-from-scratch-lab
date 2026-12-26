@@ -1,0 +1,18 @@
+name: tiny-gpt-check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install
+        run: pip install -r projects/tiny-gpt/requirements.txt
+      - name: Run quick check
+        run: python projects/tiny-gpt/train.py --steps 2 --batch-size 4 --block-size 32
